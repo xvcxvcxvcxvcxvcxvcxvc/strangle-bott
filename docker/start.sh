@@ -11,4 +11,8 @@ fi
 redbot-setup --no-prompt --instance-name red --data-path /data --backend json \
     --overwrite-existing-instance
 
-exec redbot red --no-prompt --prefix "${RED_PREFIX:-!}"
+# Load the built-in feature cogs on every start. Unloading one with [p]unload only lasts
+# until the next restart; remove it from this list to keep it off.
+exec redbot red --no-prompt --prefix "${RED_PREFIX:-!}" \
+    --load-cogs admin alias audio cleanup customcom downloader economy filter general image \
+    mod modlog mutes permissions reports slash streams trivia warnings
